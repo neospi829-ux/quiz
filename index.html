@@ -381,7 +381,12 @@ function ansSingle(btn,q,oi){
 }
 
 function finish(q,ok){
-  R[q.num]=ok;
+  // 不正解は永続保存、正解しても不正解リストから消えない
+  if(!ok){
+    R[q.num]=false;
+  } else if(R[q.num]===undefined){
+    R[q.num]=true;
+  }
   saveR();
   updWrongCount();
   ans++;if(ok)cor++;else wrg++;updStats();
